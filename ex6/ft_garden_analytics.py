@@ -1,0 +1,154 @@
+#!/usr/bin/python3
+class Plant:
+    class Stats:
+        def __init__(self) -> None:
+            self._grow_count = 0
+            self._age_count = 0
+            self._show_count = 0
+
+        def record_grow(self) -> None:
+            self._grow_count += 1
+
+        def record_age(self) -> None:
+            self._age_count += 1
+
+        def record_show(self) -> None:
+            self._show_count += 1
+
+        def display(self) -> None:
+            print(
+                f"Stats: {self._grow_count} grow, "
+                f"{self._age_count} age, {self._show_count} show"
+            )
+
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self.name = name
+        self.height = round(height, 1)
+        self.age = age
+        self.stats = self.Stats()
+
+    @staticmethod
+    def is_older_than_year(days: int) -> bool:
+        return days > 365
+
+    @classmethod
+    def anonymous(cls) -> "Plant":
+        return cls("Unknown plant", 0.0, 0)
+
+    def grow(self, amount: float = 1.0) -> None:
+        self.height = round(self.height + amount, 1)
+        self.stats.record_grow()
+
+    def age_up(self, days: int = 1) -> None:
+        self.age += days
+        self.stats.record_age()
+
+    def show(self) -> None:
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        self.stats.record_show()
+
+    def display_stats(self) -> None:
+        print(f"[statistics for {self.name}]")
+        self.stats.display()
+
+
+class Flower(Plant):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
+        super().__init__(name, height, age)
+        self.color = color
+        self.is_bloomed = False
+
+    def bloom(self) -> None:
+        self.is_bloomed = True
+
+    def show(self) -> None:
+        super().show()
+        print(f"Color: {self.color}")
+        if self.is_bloomed:
+            print(f"{self.name} is blooming beautifully!")
+        else:
+            print(f"{self.name} has not bloomed yet")
+
+
+class Tree(Plant):
+    def __init__(
+        self, name: str, height: float, age: int, trunk_diameter: float
+    ) -> None:
+        super().__init__(name, height, age)
+        self.trunk_diameter = round(trunk_diameter, 1)
+        self.shade_count = 0
+
+    def display_stats(self) -> None:
+        super().display_stats()
+        print(f"{self.shade_count} shade")
+
+    def produce_shade(self) -> None:
+        self.shade_count += 1
+        print(
+            f"Tree {self.name} now produces a shade of "
+            f"{self.height}cm long and {self.trunk_diameter}cm wide"
+        )
+
+    def show(self) -> None:
+        super().show()
+        print(f"Trunk diameter: {self.trunk_diameter}cm")
+
+
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
+        super().__init__(name, height, age, color)
+        self.seeds = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self.seeds = 42
+
+    def show(self) -> None:
+        super().show()
+        print(f"Seeds: {self.seeds}")
+
+
+def display_plant_statistics(plant: Plant) -> None:
+    plant.display_stats()
+
+
+if __name__ == "__main__":
+    print("=== Garden statistics ===")
+
+    print("=== Check year-old")
+    print(f"Is 30 days more than a year? -> {Plant.is_older_than_year(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.is_older_than_year(400)}")
+
+    print("=== Flower")
+    rose = Flower("Rose", 15.0, 10, "red")
+    rose.show()
+    display_plant_statistics(rose)
+    print("[asking the rose to grow and bloom]")
+    rose.grow(8.0)
+    rose.bloom()
+    rose.show()
+    display_plant_statistics(rose)
+
+    print("\n=== Tree")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    oak.show()
+    display_plant_statistics(oak)
+    print("[asking the oak to produce shade]")
+    oak.produce_shade()
+    display_plant_statistics(oak)
+
+    print("\n=== Seed")
+    sunflower = Seed("Sunflower", 80.0, 45, "yellow")
+    sunflower.show()
+    display_plant_statistics(sunflower)
+    print("[make sunflower grow, age and bloom]")
+    sunflower.grow(30.0)
+    sunflower.age_up(20)
+    sunflower.bloom()
+    sunflower.show()
+    display_plant_statistics(sunflower)
+
+    print("\n=== Anonymous")
+    unknown = Plant.anonymous()
+    unknown.show()
+    display_plant_statistics(unknown)
