@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# Represent a plant and manage its attributes and behavior
+
 if __name__ == "__main__":
     name = "Rose"
     height = "25cm"

@@ -1,4 +1,7 @@
 #!/usr/bin/python3
+# Model a plant with basic attributes and display its details
+
+
 class Plant:
     def __init__(self, name: str, height: int, age: int) -> None:
         self.name = name
@@ -9,10 +12,12 @@ class Plant:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
-Rose = Plant("Rose", 25, 30)
-Cactus = Plant("Cactus", 15, 120)
-Sunflower = Plant("Sunflower", 80, 45)
-print("=== Garden Plant Registry ===")
-Rose.show()
-Sunflower.show()
-Cactus.show()
+if __name__ == "__main__":
+    rose = Plant("Rose", 25, 30)
+    cactus = Plant("Cactus", 15, 120)
+    sunflower = Plant("Sunflower", 80, 45)
+
+    print("=== Garden Plant Registry ===")
+    rose.show()
+    sunflower.show()
+    cactus.show()

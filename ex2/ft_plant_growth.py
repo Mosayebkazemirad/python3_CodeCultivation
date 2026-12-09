@@ -1,38 +1,47 @@
 #!/usr/bin/python3
+# Simulate plant growth and aging over a seven-day period
+
+
 class Plant:
+    """Represent a plant whose height and age change over time."""
+
     def __init__(self, name: str, height: float, age: int) -> None:
+        """Initialize a plant with name, height in cm, and age in days."""
         self.name = name
         self.height = round(height, 1)
-        self.day = age
-        self.count = 1
+        self.age = age
 
-    def grow(self, amount: float) -> None:
-        self.height += round(amount, 1)
+    def grow(self, amount: float = 0.8) -> None:
+        """Increase the plant height by the given amount in cm."""
+        self.height = round(self.height + amount, 1)
 
-    def age(self, days: int = 1) -> None:
-        self.day += days
+    def age_days(self, days: int = 1) -> None:
+        """Advance the plant age by the given number of days."""
+        self.age += days
 
     def show(self) -> None:
-        print(f"  {self.name}: {round(self.height, 1)}cm, {self.day} days old")
+        """Display the plant's current height and age."""
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
 def simulate_week(plant: Plant, daily_growth: float) -> None:
-    initial_height = round(plant.height, 1)
+    """Simulate a 7-day growth period and print daily and weekly summary."""
+    initial_height = plant.height
     plant.show()
-    for _ in range(7):
-        print(f"\n\t=== Day{plant.count}===")
-        plant.count += 1
+    for day in range(1, 8):
+        print(f"=== Day {day} ===")
         plant.grow(daily_growth)
-        plant.age(1)
+        plant.age_days(1)
         plant.show()
 
-    total_growth = round((plant.height - initial_height), 1)
-    print(f"Total growth this week: +{total_growth}cm\n")
+    total_growth = round(plant.height - initial_height, 1)
+    print(f"Growth this week:\n{total_growth}cm")
 
 
 def ft_plant_growth() -> None:
+    """Run the weekly growth simulation for a plant."""
+    print("Garden Plant Growth ===")
     rose = Plant("Rose", 25.0, 30)
-    print("=== Garden Plant Growth ===")
     simulate_week(rose, 0.8)
 
 
